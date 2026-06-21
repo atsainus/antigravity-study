@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KU Lunch Picker - 고대생을 위한 맛집 추천</title>
+  <!-- Google Fonts 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- 사이드바 또는 상단 배너 디자인 -->
+    <header class="main-header">
+      <div class="header-logo">
+        <div class="ku-shield"></div>
+        <div class="logo-text">
+          <h1>KU LUNCH PICKER</h1>
+          <p>고려대학교 새내기를 위한 안암 맛집 네비게이터</p>
+        </div>
+      </div>
+      <button id="roulette-trigger" class="btn btn-primary btn-pulse">
+        <span class="btn-icon">🎯</span> 오늘 뭐 먹지? 룰렛
+      </button>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="main-content">
+      
+      <!-- 필터 패널 -->
+      <section class="filter-panel card">
+        <div class="panel-header">
+          <h2>🔍 맛집 취향 필터</h2>
+          <button id="reset-filters" class="btn btn-text">초기화</button>
+        </div>
+        
+        <!-- 위치 필터 -->
+        <div class="filter-group">
+          <h3>위치 선택</h3>
+          <div class="filter-buttons" id="location-filters">
+            <button class="filter-btn active" data-location="전체">전체</button>
+            <button class="filter-btn" data-location="참살이길">참살이길</button>
+            <button class="filter-btn" data-location="안암역">안암역</button>
+            <button class="filter-btn" data-location="정문">정문</button>
+            <button class="filter-btn" data-location="법대후문">법대후문</button>
+            <button class="filter-btn" data-location="이공대후문">이공대후문</button>
+          </div>
+        </div>
+
+        <!-- 키워드 필터 (다중 선택 가능) -->
+        <div class="filter-group">
+          <h3>맛/성격 키워드 <span class="help-text">(다중 선택 가능)</span></h3>
+          <div class="filter-chips" id="keyword-filters">
+            <button class="chip" data-keyword="매운">🔥 매운</button>
+            <button class="chip" data-keyword="달달한">🍭 달달한</button>
+            <button class="chip" data-keyword="신">🍋 신</button>
+            <button class="chip" data-keyword="짠">🧂 짠</button>
+            <button class="chip" data-keyword="건강한">🌱 건강한</button>
+            <button class="chip" data-keyword="가벼운">🎈 가벼운</button>
+            <button class="chip" data-keyword="고소한">🥜 고소한</button>
+            <button class="chip" data-keyword="기름진">🍕 기름진</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과 목록 패널 -->
+      <section class="results-panel">
+        <div class="results-header">
+          <p class="results-count">검색된 맛집 <span id="match-count">0</span>개</p>
+        </div>
+        
+        <!-- 맛집 목록 그리드 -->
+        <div class="restaurants-grid" id="restaurants-grid">
+          <!-- JS에서 동적으로 채워짐 -->
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- 룰렛 모달 팝업 -->
+    <div class="modal-overlay" id="roulette-modal">
+      <div class="modal-card">
+        <button class="modal-close" id="modal-close">&times;</button>
+        
+        <div class="modal-body">
+          <h2 class="modal-title">✨ 오늘의 점심 룰렛 ✨</h2>
+          <p class="modal-subtitle">선택한 필터 조건에 부합하는 메뉴 중 무작위로 추첨합니다.</p>
+          
+          <div class="roulette-container">
+            <!-- 룰렛 스피너 및 화살표 -->
+            <div class="roulette-wheel-wrapper">
+              <div class="roulette-wheel" id="roulette-wheel">
+                <div class="roulette-placeholder">?</div>
+              </div>
+              <div class="roulette-pointer"></div>
+            </div>
+            <div class="roulette-status" id="roulette-status">필터를 선택하고 돌려보세요!</div>
+          </div>
+          
+          <div class="modal-actions">
+            <button id="spin-btn" class="btn btn-primary btn-large">룰렛 돌리기!</button>
+          </div>
+          
+          <!-- 당첨된 맛집 결과 노출 -->
+          <div class="roulette-result-card hide" id="roulette-result-card">
+            <!-- 당첨 결과가 카드 형태로 삽입됨 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
